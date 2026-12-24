@@ -10,3 +10,5 @@ probability. Two energies with different bulk Chern numbers are then separated b
 
 - `main.pdf`: the paper
 - `main.tex`: the source
+
+DOI: [10.5281/zenodo.25595897](https://doi.org/10.5281/zenodo.25595897)
