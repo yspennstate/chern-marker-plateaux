@@ -1,0 +1,1257 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Loc}{\mathrm{Loc}}
+\newcommand{\FM}{\mathrm{FM}}
+\newcommand{\nx}[1]{\lVert #1\rVert_{o}}
+
+\hypersetup{pdftitle={Finite-Box Chern Markers and the Separation of Chern Plateaux in Disordered Lattice Models},pdfauthor={Yitzchak Shmalo}}
+
+\title{Finite-Box Chern Markers and the Separation of Chern Plateaux in Disordered Lattice Models}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider Hamiltonians on the square lattice with finite-range magnetic hopping and a random potential with
+finite Fisher information. We assume that fractional moments of the Green function in the plane
+decay over a length $\xi$ with a fixed prefactor. We show that under this assumption the integer nearest to a local
+Chern marker computed in a single open box of side proportional to $\xi\log\xi$ equals the bulk Chern
+number with high probability. It follows that two energies with different bulk Chern numbers are separated by at
+least a constant times $1/(\xi\log\xi)$, so that, if such a length diverges like a power of the distance to a
+single transition energy, the larger of the two exponents is at least one. This is the value of the Harris
+criterion in two dimensions; the statements are conditional and concern the length in the assumed bound, not the
+asymptotic localization length.
+\end{abstract}
+
+\noindent\emph{MSC (2020):} 82B44, 47B80, 81V70.\par
+\noindent\emph{Keywords:} integer quantum Hall effect, Chern insulator, Anderson localization, fractional
+moments, local Chern marker, correlation length exponent.
+
+\section{Introduction}\label{sec:intro}
+
+In a disordered two-dimensional lattice model, the Hall conductance at a Fermi energy in a region of localization is,
+in suitable units, an integer, the Chern number of the Fermi projection
+\cite{AG98,ASS94,BES94,EGS05}. It is constant on intervals of localization, so two plateaux with different values
+must be separated by energies at which localization fails \cite{BES94,RSB01}, \cite[Proposition~2]{EGS05},
+\cite[Theorem~5]{AG98}. Delocalized energies are known to exist for random Landau Hamiltonians \cite{GKS07,GKS09}
+and for lattice Chern insulators \cite{PRMR26}. Numerical estimates of the exponent with which the localization
+length diverges at the transition are close to $2.6$, both for the network model of Chalker and Coddington
+\cite{CC88,SO09} and for a tight-binding lattice \cite{PCSV19}.
+
+Rigorous lower bounds on such exponents go back to the Harris criterion \cite{Har74}. Chayes, Chayes, Fisher and
+Spencer \cite{CCFS86,CCFS89} proved that a finite-size correlation length of a disordered system diverges with
+exponent at least $2/d$ \phantomsection\label{def:dim}in dimension $d$. Their argument uses that the law of a large sample with finite Fisher
+information changes slowly with a parameter. They name the Fermi energy of a disordered electron system among
+the parameters to which it applies \cite[Theorem~2.2 and Lemma~2.3]{CCFS89}. Feldman, Davidson and Goldstein
+\cite[Appendix~A]{FDG26} derive bounds of this type from the Hellinger distance between disorder laws. They note
+that when the exponents on the two sides of a transition differ the bound applies to the larger one, and that for
+uniform disorder their method gives $1/d$ in place of $2/d$. On the side of localization, the fractional moment
+method of Aizenman and Molchanov \cite{AM93} was complemented by Aizenman, Schenker, Friedrich and Hundertmark
+\cite{ASFH01} with finite-volume criteria. These imply that the set of energies with exponential decay is open and
+give power-law lower bounds for Green functions at a mobility edge \cite[Theorem~4.1 and Section~4.b]{ASFH01}.
+
+The constancy of the Chern number shows that a localization length cannot stay bounded between two different
+plateaux, but it gives no rate. Assume the fractional moment bound $\FM(E;s,A,\xi)$ of \cref{sec:model} in the
+plane, with a fixed prefactor $A$ and decay length $\xi$. We prove that the integer nearest to a local Chern marker,
+computed in one open box of half side $L$ of order $\xi\log\xi$, then equals the bulk Chern number $n(E)$ except
+with small probability (\cref{thm:main}(a)). No decay in the box is assumed: it follows from the decay in the plane,
+with a smaller exponent and a longer length (\cref{lem:red}). Consequently, if the bound holds at two energies
+$E_-<E_+$ and their Chern numbers differ, then
+\[
+E_+-E_-\ge\frac{c}{\sqrt I\,\xi\log\xi}
+\]
+for large $\xi$, where $I$ is the Fisher information of the potential and \phantomsection\label{def:cintro}$c>0$ is a constant
+(\cref{thm:main}(b)). This gives an interval without localization at scale $\xi$ between two plateaux
+(\cref{cor:plateaux}), and, for the length $\xi_A(E)$ of \cref{sec:model}, a rigorous form of
+$\max(\nu_-,\nu_+)\ge1$ (\cref{cor:exponent}).
+
+The ingredients are known. Aizenman and Graf obtained decay of the Fermi projection from fractional moments at one
+energy by a contour integral, and with it an integer index \cite[Theorem~2 and Section~4]{AG98}. The integrality of
+the switch-function formula used here is due to Elgart, Graf and Schenker \cite[Appendix]{EGS05}. The comparison of
+product measures is the mechanism of Chayes, Chayes, Fisher and Spencer \cite{CCFS89}; \cref{lem:angle} states it as
+a bound on a Hellinger angle, for densities that may have compact support and for a finite energy difference.
+That decay in the infinite system forces decay in large finite boxes is known qualitatively: it implies the
+finite-volume
+criterion \cite[Theorem~1.3]{ASFH01}, and the criterion gives decay in every region
+\cite[Theorem~1.2]{ASFH01}, for nearest-neighbour hopping and under regularity conditions on the density.
+\Cref{lem:red} is a direct version with the constants needed here.
+
+What is new is a finite open box, whose edge may carry extended states, with a marker that reads $n(E)$ with error
+$\exp(-L/(36\xi))$ up to a polynomial factor, and the separation of plateaux that follows. The exponent $1$ is the Harris value and not a new
+exponent. Without the Fisher information the same marker and the Wegner estimate \cite{Weg81} give only $1/2$
+(\cref{rem:wegner}).
+
+Finite-volume Chern numbers have been studied before. Kitaev \cite[Appendix~C.3]{Kit06} writes a real-space formula
+with three sectors, and Bianco and Resta \cite{BR11} introduced a local Chern marker. Prodan
+\cite[Theorem~8.4]{Pro17} proves that disorder-averaged Chern numbers of periodic finite-volume approximations converge
+faster than any power of the volume in a mobility gap. For a random magnetic Schr\"odinger operator in its localization
+regime, Koma \cite[Theorem~9.6]{Koma08} writes the index, almost surely, as a limit along a subsequence of a normalised
+trace over an inner region, built from the Fermi projection of a periodic finite system. Under a spectral gap, the
+spectral localizer of Loring and Schulz-Baldes \cite{LSB20}, restricted to a large enough finite ball and with a small enough tuning parameter, gives the index
+exactly from the Hamiltonian in that ball. Stoiber \cite[Proposition~4.1 of the arXiv version]{Sto25} computes the index by the spectral localizer,
+shows in the proof that a finite localizer signature equals the index with probability close to one, and proves that
+the law of the index depends continuously on a parameter of the Hamiltonian. The finite matrix there is cut from the
+flattened Hamiltonian \phantomsection\label{def:sgn}$\mathrm{sgn}(h)$ of the infinite system, $h$ being the Hamiltonian, so it depends on the whole
+potential, whereas the box marker depends on the potential in the box only. For finite disordered samples Ammari and
+Qiu \cite[Theorem~2.9]{AQ25} show that a corrected edge index converges almost surely to the bulk index as the sample
+grows.
+
+The scope of the statements is limited. The hypothesis is assumed, not proved near the centre of a band;
+\cref{sec:check} recalls a finite-volume test for it and gives examples: in spectral gaps and, for weak Gaussian
+disorder, at two energies of the spectrum for which the separation bound says nothing. The length $\xi_A$ is
+defined with a fixed prefactor, so it is at least the asymptotic decay length of the fractional moments. A lower
+bound for it says nothing about the latter, which is what numerical work estimates. The bound concerns the two sides
+of a transition together, not each side separately. Nothing is proved about the existence of a single critical
+energy, about a power law, or about upper bounds. The model is on a lattice, the decay is needed at complex
+energies, and the density must have finite Fisher information, which excludes the uniform density.
+
+\Cref{sec:model} states the model and the results. \Cref{sec:red} passes from decay in the plane to decay in the
+box. \Cref{sec:proj} turns fractional moments into estimates for the
+Fermi projections, \cref{sec:box} shows that the box marker reads the integer, and \cref{sec:energy} compares two
+energies. \Cref{sec:check} discusses the hypothesis and \cref{sec:open} lists open problems. A table of notation is
+at the end of the paper.
+
+\section{Model and results}\label{sec:model}
+
+The objects are a random Hamiltonian with magnetic hopping, a marker computed in a finite box, and a bound on
+fractional moments of Green functions in the plane.
+
+\subsection{The model}
+
+Let \phantomsection\label{def:H}$H=T+V$ on $\ell^2(\ZZ^2)$, with standard basis \phantomsection\label{def:ex}$(e_x)_{x\in\ZZ^2}$, and write
+\phantomsection\label{def:norm1}$|x|_1=|x_1|+|x_2|$. The hopping \phantomsection\label{def:T}$T$ is a self-adjoint operator with matrix elements $T(x,y)$
+such that \phantomsection\label{def:r}$T(x,y)=0$ if $|x-y|_1>r$, where $r\ge1$ is an integer, and \phantomsection\label{def:tau}$|T(x,y)|\le\tau$. Moreover, $T$ is
+covariant under magnetic translations: for every $a\in\ZZ^2$ there is a function $u_a$ of modulus one such that
+\phantomsection\label{def:ua}
+\begin{equation}\label{eq:covariance}
+T(x+a,y+a)=u_a(x)\,T(x,y)\,\overline{u_a(y)}\qquad(x,y\in\ZZ^2).
+\end{equation}
+The Harper--Hofstadter Hamiltonian with any flux per plaquette is an example, with $r=1$ and $\tau=1$. The potential
+\phantomsection\label{def:V}$V$ is the multiplication by independent, identically distributed variables $V(x)$ with density
+\phantomsection\label{def:rho}$\rho=g^2$, where \phantomsection\label{def:g}$g\ge0$ belongs to the Sobolev space $H^1(\RR)$. Put
+\phantomsection\label{def:I}$I=4\lVert g'\rVert^2$, which is the integral of $\rho'^2/\rho$, the Fisher information of the family
+$\rho(\cdot+E)$. The density may have compact support; \phantomsection\label{def:width}an example is $\rho(v)=(2/w)\cos^2(\pi v/w)$ on $[-w/2,w/2]$,
+with $I=4\pi^2/w^2$. Since $g(v)^2\le\int|g\,g'|\le\lVert g'\rVert$, finiteness of $I$ gives
+\begin{equation}\label{eq:rhobound}
+\rho\le\sqrt I/2 .
+\end{equation}
+
+\phantomsection\label{def:Omega}For a set $\Omega\subset\ZZ^2$ let \phantomsection\label{def:HO}$H_\Omega$ be the restriction of $H$ to $\Omega$, in which the hopping out
+of $\Omega$ is dropped, and \phantomsection\label{def:G}$G_\Omega(x,y;z)$ the Green function, that is, the matrix elements of the resolvent $(H_\Omega-z)^{-1}$. We write
+$G=G_{\ZZ^2}$. Put
+\phantomsection\label{def:m}
+\begin{equation}\label{eq:m}
+\tau_*=\tau(2r+1)^2,\qquad m(\delta)=\frac1r\log\Bigl(1+\frac{\delta}{2\tau_*}\Bigr)\quad(\delta>0),\qquad m_0=m(1).
+\end{equation}
+
+\subsection{Boxes, projections and the marker}
+
+For a positive integer $L$ let \phantomsection\label{def:Lambda}$\Lambda_L=\{-L+1,\dots,L\}^2$, a box of $4L^2$ sites, and
+\phantomsection\label{def:HL}$H_L=H_{\Lambda_L}$, with resolvent $G_L=G_{\Lambda_L}$. For even $L$ let
+\phantomsection\label{def:D}$D=\Lambda_{L/2}$, which has $L^2$ sites. Let \phantomsection\label{def:o}$o=(\tfrac12,\tfrac12)$ and
+\phantomsection\label{def:nxo}$\nx x=|x_1-\tfrac12|+|x_2-\tfrac12|$. Fix an energy \phantomsection\label{def:E}$E\in\RR$ and let
+\phantomsection\label{def:P}$P=1_{(-\infty,E]}(H)$ and $P_L=1_{(-\infty,E]}(H_L)$; the dependence on $E$ is not shown.
+
+Let \phantomsection\label{def:q}$q(x)=(q_1(x),q_2(x))$ with $q_j(x)=1$ if $x_j\ge1$ and $q_j(x)=0$ if $x_j\le0$; it names the quadrant of
+$x$ with respect to $o$. For a self-adjoint kernel \phantomsection\label{def:K}$K$ and a set $S$ of sites put
+\phantomsection\label{def:TS}
+\begin{equation}\label{eq:TS}
+\mathsf T_S(K)=\sum_{x,y,z\in S}K(x,y)K(y,z)K(z,x)\,w(x,y,z),\qquad
+w(x,y,z)=\bigl(q(z)-q(y)\bigr)\times\bigl(q(x)-q(z)\bigr),
+\end{equation}
+where \phantomsection\label{def:cross}$a\times b=a_1b_2-a_2b_1$. The number \phantomsection\label{def:w}$w$ is twice the signed area of the triangle with
+corners $q(x),q(y),q(z)$ in the unit square: $|w|=1$ when the three quadrants are pairwise different, and $w=0$
+otherwise (\cref{fig:box}). Expanding the commutators shows that $\mathsf T_{\ZZ^2}(K)=\tr K[[K,q_1],[K,q_2]]$,
+where $q_j$ is the multiplication operator, when the triple sum converges absolutely. Since $w(x,z,y)=-w(x,y,z)$,
+conjugating $\mathsf T_S(K)$ and exchanging $y$ and $z$ shows that $\mathsf T_S(K)$ is purely imaginary. The bulk
+Chern number of $P$, the marker of the box and its nearest integer are
+\phantomsection\label{def:N}
+\begin{equation}\label{eq:marker}
+N(P)=2\pi i\,\mathsf T_{\ZZ^2}(P),\qquad M_L=2\pi i\,\mathsf T_D(P_L),\qquad
+\Ind_L=\text{the integer nearest to }M_L
+\end{equation}
+(any fixed rule for ties). Here $M_L$ is real, and $\Ind_L$ is a function of the matrix
+$H_L-E$, that is, of the $4L^2$ numbers $V(x)-E$ with $x\in\Lambda_L$ and of no others. If $H$ is real, then $P$ and
+$P_L$ are real and $N(P)=M_L=0$; the statements below have content only for complex hopping.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.72,every node/.style={font=\small}]
+\draw[thick] (-4,-4) rectangle (4,4);
+\draw[dashed] (-2,-2) rectangle (2,2);
+\draw (-4.4,0) -- (4.4,0);
+\draw (0,-4.4) -- (0,4.4);
+\fill (0,0) circle (1.6pt) node[below right] {$o$};
+\node at (-2.2,3.2) {$q=(0,1)$};
+\node at (2.2,3.2) {$q=(1,1)$};
+\node at (-2.2,-3.2) {$q=(0,0)$};
+\node at (2.2,-3.2) {$q=(1,0)$};
+\node at (4.5,3.6) {$\Lambda_L$};
+\node at (2.35,-1.6) {$D$};
+\coordinate (x) at (3.1,1.3);
+\coordinate (y) at (-1.3,1.1);
+\coordinate (z) at (-0.8,-1.4);
+\draw[densely dotted,thick] (x) -- (y) -- (z) -- cycle;
+\fill (x) circle (2.2pt) node[right] {$x$};
+\fill (y) circle (2.2pt) node[above left] {$y$};
+\fill (z) circle (2.2pt) node[below left] {$z$};
+\end{tikzpicture}
+\caption{The box $\Lambda_L$, the inner box $D$ and the four quadrants around $o$. A triple enters
+$\mathsf T_S$ only if its points lie in three different quadrants.}\label{fig:box}
+\end{figure}
+
+\subsection{The hypothesis and the length}
+
+The hypothesis is a fractional moment bound in the plane with a prescribed prefactor, and the length of the results
+is the least one for which it holds. Let \phantomsection\label{def:s}$0<s<1$, \phantomsection\label{def:A}$A\ge1$ and \phantomsection\label{def:xi}$\xi\ge\max(1,1/m_0)$. The
+hypothesis \phantomsection\label{def:FM}$\FM(E;s,A,\xi)$ is
+\begin{equation}\label{eq:FM}
+\EE\,|G(x,y;E+i\eta)|^s\le A\,e^{-|x-y|_1/\xi}
+\qquad(x,y\in\ZZ^2,\ 0<|\eta|<1),
+\end{equation}
+where \phantomsection\label{def:eta}$\eta$ is the imaginary part of the energy and \phantomsection\label{def:EE}$\EE$ and $\PP$ refer to the law of the
+potential. At $x=y$ the inequality asks that $A$ be at least $\EE|G(x,x;E+i\eta)|^s$. By \cref{lem:apriori} this
+holds for every $A\ge I^{s/2}/(1-s)$. With a smaller prefactor the bound can fail for every $\xi$ merely because the
+Green function at coinciding points is too large, which has nothing to do with localization, so $A$ is best taken at
+least that large. Fix $s$ and $A$ and let
+\phantomsection\label{def:xiA}$\xi_A(E)$ be the least $\xi\ge\max(1,1/m_0)$ for which $\FM(E;s,A,\xi)$ holds, with
+$\xi_A(E)=\infty$ if there is none; the minimum is attained because the inequalities are closed in $\xi$. This is the
+length of the statements. It is not the asymptotic decay length
+\phantomsection\label{def:zeta}
+\[
+\zeta(E)=\limsup_{|x|_1\to\infty}\frac{|x|_1}{-\log\sup_{0<|\eta|<1}\EE|G(0,x;E+i\eta)|^s}.
+\]
+One has $\zeta(E)\le\xi_A(E)$ when $\xi_A(E)$ is finite, and $\xi_A(E)$ can be much larger than $\zeta(E)$ when a
+prefactor larger than $A$ is needed in front of $e^{-|x|_1/\zeta(E)}$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+There are constants \phantomsection\label{def:C}$C_1,C_2$, depending only on $s$, $r$, $\tau$ and $I$, such that the following holds for
+all $A\ge1$ and $\xi\ge\max(1,1/m_0)$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\FM(E;s,A,\xi)$ holds, then $N(P)$ is almost surely an integer
+\phantomsection\label{def:n}$n(E)$ that does not depend on the sample, and for every even $L$
+\begin{equation}\label{eq:a}
+\PP\bigl(\Ind_L\ne n(E)\bigr)\le C_1A^{2/3}\xi^2\bigl(L^7+\xi^6\bigr)e^{-L/(36\xi)}.
+\end{equation}
+\item[\textup{(b)}] \phantomsection\label{def:Epm}Let $E_-<E_+$, let $L$ be the least even integer with
+$L\ge972\,\xi\log\bigl(C_2(A+1)\xi\bigr)$, and assume $\FM(E_-;s,A,\xi)$ and $\FM(E_+;s,A,\xi)$. If
+$n(E_-)\ne n(E_+)$, then
+\[
+E_+-E_-\ge\frac{\pi}{6L\sqrt I},\qquad\text{and hence}\qquad
+(E_+-E_-)\,\xi\log\bigl(C_2(A+1)\xi\bigr)\ge\frac{\pi}{5850\sqrt I}.
+\]
+\end{enumerate}
+\end{theorem}
+
+In words, part (a) says that a box whose side is a large multiple of $\xi\log\xi$ already shows the Chern number of
+the infinite system, and part (b) that the Chern number cannot change over an energy interval much shorter than
+$1/(\xi\log\xi)$. No information on the box is used. The passage from the plane to the box divides the exponent $s$
+by $3$, multiplies the length by $3$ and replaces the prefactor by a constant times $A^{2/3}\xi^2$
+(\cref{lem:red}). If the bound is known in the box as well, in the form \eqref{eq:FMbox}, then \cref{prop:box} gives
+the same conclusions with $e^{-L/(12\xi)}$ and with $108$ in place of $972$.
+
+Let \phantomsection\label{def:Loc}$\Loc_n(\xi)$ be the set of energies $E$ at which $\FM(E;s,A,\xi)$ holds and
+$n(E)=n$, and put
+\phantomsection\label{def:dstar}
+\begin{equation}\label{eq:dstar}
+\delta_*(\xi)=\frac{\pi}{5850\sqrt I\,\xi\log\bigl(C_2(A+1)\xi\bigr)}.
+\end{equation}
+
+\begin{corollary}\label{cor:plateaux}
+\phantomsection\label{def:nn}Let $\xi\ge\max(1,1/m_0)$ and $n\ne n'$. Then $\dist\bigl(\Loc_n(\xi),\Loc_{n'}(\xi)\bigr)\ge\delta_*(\xi)$. Moreover,
+between any $E\in\Loc_n(\xi)$ and $E'\in\Loc_{n'}(\xi)$ there is an open interval of length at least $\delta_*(\xi)$
+that contains no point of $\bigcup_m\Loc_m(\xi)$.
+\end{corollary}
+
+\Cref{fig:plateau} illustrates the statement.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\fill[gray!20] (4.6,0) rectangle (6.6,2.5);
+\draw[->] (0,0) -- (11.2,0) node[below] {$E$};
+\draw[->] (0,0) -- (0,2.9) node[left] {$n(E)$};
+\draw[dashed,gray] (0,0.7) node[left,black] {$n$} -- (4.4,0.7);
+\draw[dashed,gray] (0,1.9) node[left,black] {$n'$} -- (7.0,1.9);
+\draw[line width=2.2pt] (0.6,0.7) -- (2.4,0.7);
+\draw[line width=2.2pt] (3.0,0.7) -- (4.4,0.7);
+\draw[line width=2.2pt] (7.0,1.9) -- (8.4,1.9);
+\draw[line width=2.2pt] (9.0,1.9) -- (10.6,1.9);
+\fill (3.7,0) circle (1.8pt) node[below] {$E$};
+\fill (8.0,0) circle (1.8pt) node[below] {$E'$};
+\draw[densely dotted] (3.7,0) -- (3.7,0.7);
+\draw[densely dotted] (8.0,0) -- (8.0,1.9);
+\draw[<->] (4.6,2.5) -- (6.6,2.5);
+\node[above] at (5.6,2.5) {length $\ge\delta_*(\xi)$};
+\node[above] at (2.4,0.75) {$\Loc_n(\xi)$};
+\node[above] at (8.8,1.95) {$\Loc_{n'}(\xi)$};
+\end{tikzpicture}
+\caption{Two plateaux, drawn schematically. The thick segments are energies at which the bound with length $\xi$
+holds, drawn at the height of their Chern number; the sets need not be intervals. The shaded interval between $E$ and
+$E'$ contains no point of $\bigcup_m\Loc_m(\xi)$ and has length at least $\delta_*(\xi)$.}\label{fig:plateau}
+\end{figure}
+
+\begin{corollary}\label{cor:exponent}
+Let \phantomsection\label{def:Ec}$E_c\in\RR$, and suppose that $n(E_c-\varepsilon)\ne n(E_c+\varepsilon)$ whenever
+\phantomsection\label{def:eps}$\varepsilon>0$ is small and both $\xi_A(E_c\pm\varepsilon)$ are finite. Then, for all small
+$\varepsilon>0$,
+\begin{equation}\label{eq:cor}
+\max\bigl(\xi_A(E_c-\varepsilon),\xi_A(E_c+\varepsilon)\bigr)\ge
+\frac{\pi}{23400\sqrt I\,\varepsilon\log(1/\varepsilon)}.
+\end{equation}
+Consequently, if \phantomsection\label{def:nu}$\xi_A(E_c-\varepsilon)\le C\varepsilon^{-\nu_-}$ and
+$\xi_A(E_c+\varepsilon)\le C\varepsilon^{-\nu_+}$ for small $\varepsilon$, then $\max(\nu_-,\nu_+)\ge1$. The same
+conclusion holds if $A$ is replaced by a number $A(\varepsilon)\ge1$ that grows at most like a power of
+$1/\varepsilon$.
+\end{corollary}
+
+The corollary holds for every $A\ge1$. It has content only if $A$ is large enough for $\xi_A$ to be finite at the
+localized energies, and by \cref{lem:apriori} every $A\ge I^{s/2}/(1-s)$ removes the obstruction at coinciding
+points.
+
+\section{From the plane to the box}\label{sec:red}
+
+The theorem is deduced from a statement in which the decay is assumed both in the plane and in the box. For a set
+$\Omega\subset\ZZ^2$ let
+\phantomsection\label{def:distO}
+\[
+\dist_\Omega(x,y)=\min\bigl\{|x-y|_1,\ \dist(x,\ZZ^2\setminus\Omega)+\dist(y,\ZZ^2\setminus\Omega)\bigr\},
+\]
+with distances in the $\ell^1$ norm, so that $\dist_{\ZZ^2}(x,y)=|x-y|_1$. This modified distance, introduced in
+\cite[(1.15)]{ASFH01}, allows the states at the edge of a box, which in a Chern insulator need not be localized
+along the edge. For even $L$ let \phantomsection\label{def:FMbox}$\FM(E;s,A,\xi;L)$ be the bound
+\begin{equation}\label{eq:FMbox}
+\EE\,|G_\Omega(x,y;E+i\eta)|^s\le A\,e^{-\dist_\Omega(x,y)/\xi}
+\qquad(\Omega\in\{\ZZ^2,\Lambda_L\},\ x,y\in\Omega,\ 0<|\eta|<1).
+\end{equation}
+Its case $\Omega=\ZZ^2$ is $\FM(E;s,A,\xi)$.
+
+\begin{proposition}\label{prop:box}
+There are constants \phantomsection\label{def:B}$B_1,B_2$, depending only on $s$, $r$ and $\tau$, such that the following holds for all
+$A\ge1$, $\xi\ge\max(1,1/m_0)$ and even $L$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\FM(E;s,A,\xi;L)$ holds, then $N(P)$ is almost surely an integer $n(E)$ that does not depend
+on the sample, and
+\begin{equation}\label{eq:box}
+\PP\bigl(\Ind_L\ne n(E)\bigr)\le B_1(A+1)\bigl(L^7+\xi^6\bigr)e^{-L/(12\xi)}.
+\end{equation}
+\item[\textup{(b)}] Let $E_-<E_+$, and assume $\FM(E_-;s,A,\xi;L)$ and $\FM(E_+;s,A,\xi;L)$ for an even $L$ with
+\[
+L\ge108\,\xi\log\bigl(B_2(A+1)\xi\bigr).
+\]
+If $n(E_-)\ne n(E_+)$, then $E_+-E_-\ge\pi/(6L\sqrt I)$.
+\end{enumerate}
+\end{proposition}
+
+The proposition is proved in \cref{sec:proj,sec:box,sec:energy}. Here we show that the bound in the box follows from
+the bound in the plane. This needs one estimate that holds with no hypothesis; it is of the type of
+\cite[Lemma~B.1]{ASFH01}, and we give a proof that uses only the boundedness of the density, so that infinite sets
+$\Omega$ are included. Put \phantomsection\label{def:rhobar}$\bar\rho=\sup\rho$.
+
+\begin{lemma}\label{lem:apriori}
+\phantomsection\label{def:Im}Let $\Omega\subset\ZZ^2$, $x,y\in\Omega$, $\Im z\ne0$ and $0<s<1$. Then
+\[
+\EE\,|G_\Omega(x,y;z)|^s\le\frac{9\,(2\bar\rho)^s}{1-s}\le\frac{9\,I^{s/2}}{1-s},
+\]
+and for $x=y$ the factor $9$ can be omitted.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:rhobound}, $2\bar\rho\le\sqrt I$, which gives the second inequality. \phantomsection\label{def:Re}For a complex number $\omega$ one
+has $|v-\omega|\ge|v-\Re\omega|$, and among densities bounded by $\bar\rho$ the integral of $|v-\Re\omega|^{-s}$ is
+largest for the uniform density of height $\bar\rho$ centred at $\Re\omega$. Hence
+\begin{equation}\label{eq:one}
+\int\rho(v)\,|v-\omega|^{-s}\,dv\le\bar\rho\int_{|t|<1/(2\bar\rho)}|t|^{-s}\,dt=\frac{(2\bar\rho)^s}{1-s}.
+\end{equation}
+For $x=y$ we have $G_\Omega(x,x;z)=(V(x)-\omega)^{-1}$ with \phantomsection\label{def:omega}$\omega$ independent of $V(x)$, and \eqref{eq:one}
+applies.
+
+Let $x\ne y$. Put \phantomsection\label{def:Schur}$\Omega'=\Omega\setminus\{x,y\}$, let $T_{xy}$ be the restriction of $T$ to
+$\{x,y\}$ and let $Q$ be the block of $T$ that maps $\ell^2(\Omega')$ to $\ell^2(\{x,y\})$; it has finitely many
+non-zero entries. By the Schur complement formula the $2\times2$ matrix of the entries of
+$(H_\Omega-z)^{-1}$ on $\{x,y\}$ is the inverse of $\operatorname{diag}(V(x),V(y))-M$, where
+$M=z-T_{xy}+Q\,(H_{\Omega'}-z)^{-1}Q^*$ does not depend on $V(x),V(y)$. Its imaginary part
+$(M-M^*)/(2i)$ is $\Im z\,\bigl(1+QRR^*Q^*\bigr)$ with $R=(H_{\Omega'}-z)^{-1}$, which is definite. Put
+\phantomsection\label{def:alpha}$\alpha_x=V(x)-M_{xx}$ and $\alpha_y=V(y)-M_{yy}$. Then
+\[
+G_\Omega(x,y;z)=\frac{M_{xy}}{\alpha_x\alpha_y-M_{xy}M_{yx}},
+\]
+and there is nothing to prove where $M_{xy}=0$. Let $M_{xy}\ne0$. If $|\alpha_x|\ge|M_{xy}|/4$, write
+\[
+G_\Omega(x,y;z)=\frac{M_{xy}/\alpha_x}{\alpha_y-M_{xy}M_{yx}/\alpha_x};
+\]
+the numerator has modulus at most $4$, and \eqref{eq:one} in the variable $V(y)$ bounds the expectation of
+$|G_\Omega|^s$ on this event by $4^s(2\bar\rho)^s/(1-s)$. The event $|\alpha_y|\ge|M_{xy}|/4$ is treated in the same
+way. It remains to consider the event on which both moduli are smaller than $|M_{xy}|/4$. Since the imaginary part of
+$M$ is definite and the potentials are real,
+\[
+\bigl|M_{xy}-\overline{M_{yx}}\bigr|\le2\sqrt{|\Im M_{xx}|\,|\Im M_{yy}|}\le2\sqrt{|\alpha_x|\,|\alpha_y|}
+\le|M_{xy}|/2 .
+\]
+Hence $|M_{yx}|\ge|M_{xy}|/2$, so $|\alpha_x\alpha_y-M_{xy}M_{yx}|\ge7|M_{xy}|^2/16$ and
+$|G_\Omega(x,y;z)|\le16/(7|M_{xy}|)$. The event has probability at most the probability of
+$|\alpha_x|<|M_{xy}|/4$, which in the variable $V(x)$ is at most $\min\{1,\bar\rho|M_{xy}|/2\}$. So the expectation
+of $|G_\Omega|^s$ on it is at most
+\[
+\Bigl(\frac{16}{7|M_{xy}|}\Bigr)^s\Bigl(\frac{\bar\rho|M_{xy}|}{2}\Bigr)^s=\Bigl(\frac{8\bar\rho}{7}\Bigr)^s
+\le(2\bar\rho)^s .
+\]
+The three contributions add up to at most $(2\cdot4^s+1)(2\bar\rho)^s/(1-s)\le9(2\bar\rho)^s/(1-s)$.
+\end{proof}
+
+\begin{lemma}\label{lem:red}
+Assume $\FM(E;s,A,\xi)$ with $A\ge1$ and $\xi\ge\max(1,1/m_0)$. Put
+\phantomsection\label{def:Kone}
+\[
+\kappa_s=\frac{9\,I^{s/2}}{1-s},\qquad N_r=56\,r\,(2r+1)^2e^{r/3},\qquad
+K_1=1+\tau^{s/3}e^{r/3}N_r+\tau^{2s/3}\kappa_s^{1/3}N_r^2 .
+\]
+Then for every even $L$, all $x,y\in\Lambda_L$ and $0<|\eta|<1$,
+\[
+\EE\,|G_L(x,y;E+i\eta)|^{s/3}\le K_1A^{2/3}\xi^2\,e^{-\dist_{\Lambda_L}(x,y)/(3\xi)} .
+\]
+Consequently $\FM(E;s/3,K_1A^{2/3}\xi^2,3\xi;L)$ holds for every even $L$.
+\end{lemma}
+
+\Cref{fig:red} shows the longest term of the expansion used in the proof.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\fill[gray!15] (0,0) rectangle (6,4.4);
+\draw[thick] (0,0) rectangle (6,4.4);
+\node at (5.55,4.05) {$\Lambda_L$};
+\coordinate (x) at (1.7,3.1);
+\coordinate (y) at (1.9,1.2);
+\coordinate (a) at (5.6,3.1);
+\coordinate (b) at (6.6,3.1);
+\coordinate (c) at (6.6,1.2);
+\coordinate (d) at (5.6,1.2);
+\draw[thick] (x) -- node[above] {$G$} (a);
+\draw[double,thick] (a) -- (b);
+\node[above] at (6.1,3.2) {$T_\partial$};
+\draw[dashed,thick] (b) .. controls (7.8,2.8) and (7.8,1.5) .. node[right] {$G_\oplus$} (c);
+\draw[double,thick] (c) -- (d);
+\node[below] at (6.1,1.1) {$T_\partial$};
+\draw[thick] (d) -- node[below] {$G$} (y);
+\draw[<->,thin] (0,3.1) -- node[above] {$d_x$} (x);
+\draw[<->,thin] (0,1.2) -- node[below] {$d_y$} (y);
+\foreach \p in {x,y,a,b,c,d} \fill (\p) circle (1.9pt);
+\node[above] at (x) {$x$};
+\node[below] at (y) {$y$};
+\node[above left] at (a) {$a$};
+\node[above right] at (b) {$b$};
+\node[below right] at (c) {$c$};
+\node[below left] at (d) {$d$};
+\end{tikzpicture}
+\caption{The term $G\,T_\partial\,G_\oplus\,T_\partial\,G$ for $x,y$ in the box. The two factors in the plane run from
+$x$ and from $y$ to the boundary; after summing over the boundary bonds their decay gives $e^{-(d_x+d_y)/(3\xi)}$ up
+to a polynomial factor. The middle factor, the Green function of the direct sum (here in the block outside the box),
+is only bounded.}\label{fig:red}
+\end{figure}
+
+\begin{proof}
+By Jensen's inequality $\EE|G(x,y;z)|^{s/3}\le A^{1/3}e^{-|x-y|_1/(3\xi)}$, which gives the last assertion for
+$\Omega=\ZZ^2$ once the bound for the box is proved. Let $z=E+i\eta$. Let \phantomsection\label{def:Tb}$G_\oplus$ be the Green function
+of the direct sum of $H_L$ and of the restriction of $H$ to $\ZZ^2\setminus\Lambda_L$, and let $T_\partial$ be the
+hopping across the boundary, so that $H$ is that direct sum plus $T_\partial$. The resolvent identity, applied
+twice, gives
+\[
+G_\oplus=G+G\,T_\partial\,G+G\,T_\partial\,G_\oplus\,T_\partial\,G .
+\]
+Take the entry $(x,y)$ with $x,y\in\Lambda_L$. The sums run over finitely many pairs \phantomsection\label{def:ab}$(a,b)$ and $(c,d)$
+with $T_\partial(a,b)\ne0$ and $T_\partial(c,d)\ne0$, the sites of each pair lying on opposite sides of the boundary
+and at distance at most $r$. Since $t\mapsto t^{s/3}$ is subadditive, it is enough to bound the expectation of
+$|\cdot|^{s/3}$ for each term. By the Cauchy--Schwarz and Jensen inequalities,
+\[
+\EE\,|G(x,a)\,T_\partial(a,b)\,G(b,y)|^{s/3}\le\tau^{s/3}A^{2/3}e^{-(|x-a|_1+|b-y|_1)/(3\xi)},
+\]
+and by H\"older's inequality with three exponents equal to $3$ and \cref{lem:apriori}, applied to the block of
+$G_\oplus$ that contains $b$ and $c$ (the entry vanishes if they lie in different blocks),
+\[
+\EE\,|G(x,a)\,T_\partial(a,b)\,G_\oplus(b,c)\,T_\partial(c,d)\,G(d,y)|^{s/3}
+\le\tau^{2s/3}\kappa_s^{1/3}A^{2/3}e^{-(|x-a|_1+|d-y|_1)/(3\xi)} .
+\]
+Let \phantomsection\label{def:dx}$d_x=\dist(x,\ZZ^2\setminus\Lambda_L)$. Every end of a bond across the boundary lies on one of $8r$
+lattice lines parallel to the sides of the box, $4r$ inside and $4r$ outside, and on a line $\{a_j=k\}$ of this kind
+one has $|x_j-k|\ge d_x-r$. Summing along the line,
+$\sum e^{-|x-a|_1/(3\xi)}\le e^{-(d_x-r)/(3\xi)}\coth\frac1{6\xi}\le7\xi\,e^{r/3}e^{-d_x/(3\xi)}$. Hence the sum of
+$e^{-|x-a|_1/(3\xi)}$ over all ends $a$ is at most $56\,r\,e^{r/3}\xi\,e^{-d_x/(3\xi)}$. Each end has at most
+$(2r+1)^2$ partners, and a partner $b$ of $a$ satisfies $|b-y|_1\ge d_y-r$. Therefore the sum of the terms with one
+$T_\partial$ is at most $\tau^{s/3}e^{r/3}N_rA^{2/3}\xi\,e^{-(d_x+d_y)/(3\xi)}$, and the sum of the terms with two is
+at most $\tau^{2s/3}\kappa_s^{1/3}N_r^2A^{2/3}\xi^2e^{-(d_x+d_y)/(3\xi)}$. Together with the term $G(x,y)$, and since
+$\dist_{\Lambda_L}(x,y)=\min\{|x-y|_1,d_x+d_y\}$ and $A,\xi\ge1$, this gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $B_1,B_2$ be the constants of \cref{prop:box} for the exponent $s/3$, and put
+\phantomsection\label{def:Aprime}$A'=K_1A^{2/3}\xi^2$, so that $A'\ge1$. By \cref{lem:red}, $\FM(E;s/3,A',3\xi;L)$ holds for every even
+$L$. (a) \Cref{prop:box}(a) gives that $N(P)$ is an integer and that
+$\PP(\Ind_L\ne n(E))\le B_1(A'+1)\bigl(L^7+(3\xi)^6\bigr)e^{-L/(36\xi)}$, which implies \eqref{eq:a} with
+$C_1=1458\,B_1K_1$.
+
+(b) Take \phantomsection\label{def:Y}$C_2\ge\max\{e^6,(6B_2K_1)^{1/3}\}$ and put $Y=C_2(A+1)\xi$. Then
+\[
+B_2(A'+1)\,3\xi\le6B_2K_1A^{2/3}\xi^3\le Y^3,
+\]
+so the condition of \cref{prop:box}(b), which here reads $L\ge324\,\xi\log\bigl(B_2(A'+1)\,3\xi\bigr)$, holds if
+$L\ge972\,\xi\log Y$. This gives
+$E_+-E_-\ge\pi/(6L\sqrt I)$. Since $\xi\log Y\ge6$, the least even $L$ with $L\ge972\,\xi\log Y$ satisfies
+$L\le972\,\xi\log Y+2\le(972+\tfrac13)\,\xi\log Y$, and $6\cdot(972+\tfrac13)\le5850$.
+\end{proof}
+
+\section{From fractional moments to the Fermi projections}\label{sec:proj}
+
+A fixed energy $E$ is almost surely not an eigenvalue of $H$ or of $H_L$. Indeed, fix a site $x$ and all the
+potentials but $V(x)$. \phantomsection\label{def:psiev}If two values $v\ne v'$ of $V(x)$ had eigenfunctions $\psi,\psi'$ at $E$ with
+$\psi(x)\psi'(x)\ne0$, then taking scalar products of each eigenvalue equation with the other eigenfunction and
+subtracting would give $(v-v')\overline{\psi'(x)}\psi(x)=0$. So at most one value of $V(x)$ admits an eigenfunction
+at $E$ that does not vanish at $x$, and $V(x)$ has a density.
+
+The next estimate is due to Combes and Thomas \cite{CT73}; we give the short proof with the constants used here.
+
+\begin{lemma}\label{lem:CT}
+\phantomsection\label{def:deltaCT}Let $\Omega\subset\ZZ^2$, let the potential be any real function, and suppose that the distance from $z$ to the
+spectrum of $H_\Omega$ is at least $\delta>0$. Then
+\[
+|G_\Omega(x,y;z)|\le\frac{2}{\delta}\,e^{-m(\delta)|x-y|_1}.
+\]
+In particular, for $\eta\ne0$,
+\begin{equation}\label{eq:CT}
+|G_\Omega(x,y;E+i\eta)|\le\frac{2}{|\eta|}\,e^{-m(|\eta|)|x-y|_1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:lambdaCT}Let $\lambda=m(\delta)$, and let \phantomsection\label{def:phi}$\varphi(u)=\min(|u-y|_1,|x-y|_1)$ and
+$W=e^{\lambda\varphi}H_\Omega e^{-\lambda\varphi}-H_\Omega$. The potential cancels in $W$, whose entries have modulus
+at most $\tau(e^{\lambda r}-1)$ and vanish beyond range $r$. Hence $\lVert W\rVert\le\tau_*(e^{\lambda r}-1)=\delta/2$,
+and the Neumann series gives $\lVert(H_\Omega+W-z)^{-1}\rVert\le2/\delta$. The matrix element $(x,y)$ of this operator
+is $e^{\lambda|x-y|_1}G_\Omega(x,y;z)$. The second assertion follows with $\delta=|\eta|$.
+\end{proof}
+
+\phantomsection\label{def:h}For real $h\ne0$ one has $\int_{-R}^{R}(h-i\eta)^{-1}d\eta=2\arctan(R/h)$. By the spectral theorem, since $E$ is
+not an eigenvalue,
+\phantomsection\label{def:contour}
+\begin{equation}\label{eq:contour}
+P=\frac12-\frac{1}{2\pi}\lim_{R\to\infty}\int_{-R}^{R}(H-E-i\eta)^{-1}\,d\eta
+\end{equation}
+strongly, and the same formula holds for $P_L$ with $H_L$.
+
+Part (i) of the next lemma is \cite[Theorem~2]{AG98}, stated with its constants.
+
+\begin{lemma}\label{lem:proj}
+There are constants \phantomsection\label{def:c}$c_1,c_2$, depending only on $s$, $r$ and $\tau$, such that the following holds.
+\begin{enumerate}
+\item[\textup{(i)}] If $\FM(E;s,A,\xi)$ holds, then $\EE|P(x,y)|\le c_1(A+1)e^{-|x-y|_1/\xi}$ for all $x,y\in\ZZ^2$.
+\item[\textup{(ii)}] If $L$ is even and $\FM(E;s,A,\xi;L)$ holds, then $\EE|P_L(x,y)-P(x,y)|\le
+c_2(A+1)L\,e^{-L/(2\xi)}$ for all $x,y\in D$, where $P$ and $P_L$ are built from the same potential.
+\end{enumerate}
+\end{lemma}
+
+Both parts follow from \eqref{eq:contour}. Large values of $|\eta|$ are controlled for every sample by
+\cref{lem:CT}, and small values on average by \eqref{eq:FM} and \eqref{eq:FMbox}; for (ii) the resolvent identity
+puts the difference on the boundary of the box.
+
+\begin{proof}[Proof of \cref{lem:proj}]
+\phantomsection\label{def:kdist}(i) The entry is at most $1$ in modulus, so let $x\ne y$ and $k=|x-y|_1$. For $|\eta|\ge1$ use \eqref{eq:CT} and
+$m(|\eta|)k\ge m(|\eta|)+m_0(k-1)$. Since
+\[
+\int_{|\eta|\ge1}\frac{2}{|\eta|}\Bigl(1+\frac{|\eta|}{2\tau_*}\Bigr)^{-1/r}d\eta\le4r(2\tau_*)^{1/r},
+\]
+this part of the integral in \eqref{eq:contour} is at most $4r(2\tau_*)^{1/r}e^{m_0}e^{-m_0k}$ in modulus. For
+$|\eta|<1$ use $|G|\le|G|^s|\eta|^{s-1}$; the expectation of this part is at most $(2/s)Ae^{-k/\xi}$ by
+\eqref{eq:FM}. Now use $m_0\ge1/\xi$.
+
+(ii) If $L+2<r$ there is nothing to prove, since then $L\,e^{-L/(2\xi)}$ is bounded below by a constant depending
+on $r$ and $\tau$; assume $L+2\ge r$. \phantomsection\label{def:uv}Comparing $H$ with the direct sum of $H_L$ and of the restriction of $H$ to the
+complement of $\Lambda_L$ gives, for $x,y\in\Lambda_L$ and $z=E+i\eta$,
+\[
+G(x,y;z)-G_L(x,y;z)=-\sum_{u\in\Lambda_L,\ v\notin\Lambda_L}G_L(x,u;z)\,T(u,v)\,G(v,y;z).
+\]
+There are at most $\beta L$ pairs $(u,v)$ with $T(u,v)\ne0$, where \phantomsection\label{def:beta}$\beta=8r(2r+1)^2$, and each such $u$
+is within distance $r$ of the complement. For $x,y\in D$ the distance from $x$ or $y$ to $\ZZ^2\setminus\Lambda_L$ is
+at least $L/2+1$. Hence $|v-y|_1\ge L/2+1$, $|x-u|_1\ge L/2+1-r$ and $\dist_{\Lambda_L}(x,u)\ge L/2-r$. In
+$P(x,y)-P_L(x,y)$ the constants $1/2$ of \eqref{eq:contour} cancel and $G-G_L$ is integrated.
+
+On $|\eta|\ge1$ apply \eqref{eq:CT} to both factors, with $|x-u|_1+|v-y|_1\ge L+2-r$; the integral is at most
+$8\beta\tau e^{m_0r}L\,e^{-m_0L}$. On $|\eta|<1$ write $|G-G_L|\le|G-G_L|^{s/2}(2/|\eta|)^{1-s/2}$ and use
+\phantomsection\label{def:auv}$|\sum a_{uv}|^{s/2}\le\sum|a_{uv}|^{s/2}$. By the Cauchy--Schwarz inequality and \eqref{eq:FMbox} in the box and in
+the plane,
+\[
+\EE\,|G_L(x,u;z)\,T(u,v)\,G(v,y;z)|^{s/2}\le\tau^{s/2}\bigl(\EE|G_L(x,u;z)|^s\,\EE|G(v,y;z)|^s\bigr)^{1/2}
+\le\tau^{s/2}A\,e^{r/2}e^{-L/(2\xi)} .
+\]
+The integral of $(2/|\eta|)^{1-s/2}$ over $(-1,1)$ is at most $8/s$. Again $m_0\ge1/\xi$.
+\end{proof}
+
+\section{The integer and the box}\label{sec:box}
+
+A geometric inequality for the three quadrants controls the cubic form. With it, the bulk quantity $N(P)$ is a
+deterministic integer, and the triples which leave the inner box contribute an exponentially small amount.
+
+\begin{lemma}\label{lem:quadrants}
+If $q(x),q(y),q(z)$ are pairwise different, then
+$\max(|x-y|_1,|y-z|_1,|z-x|_1)\ge(\nx x+\nx y+\nx z)/3$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:uvt}Two of the three quadrants are diagonally opposite; call those points $u,v$ and the third $t$. Then
+$|u-v|_1=\nx u+\nx v$. The quadrant of $t$ differs from that of $u$ in one coordinate $j$ and from that of $v$ in the
+other coordinate $k$, so $|t-u|_1\ge|t_j-\tfrac12|$ and $|t-v|_1\ge|t_k-\tfrac12|$. The three distances add up to at
+least $\nx u+\nx v+\nx t$.
+\end{proof}
+
+\begin{lemma}\label{lem:integer}
+Assume $\FM(E;s,A,\xi)$. Then $N(P)$ is almost surely an integer that does not depend on the sample, and the triple
+sum in $\mathsf T_{\ZZ^2}(P)$ converges absolutely in mean.
+\end{lemma}
+
+\begin{proof}
+The weight $w$ vanishes unless the three quadrants are pairwise different, and the modulus of
+$P(x,y)P(y,z)P(z,x)$ is at most that of the entry joining two points farthest apart. By \cref{lem:proj}(i) and
+\cref{lem:quadrants} the expected sum of the moduli of the terms is therefore at most $c_1(A+1)S(1/(3\xi))^3$, where
+\phantomsection\label{def:Sk}
+\[
+S(\kappa)=\sum_{x\in\ZZ^2}e^{-\kappa\nx x}=\sinh(\kappa/2)^{-2}\le4/\kappa^2 .
+\]
+Let \phantomsection\label{def:chi}$\chi_j$ be the indicator of
+$\{x_j<0\}$ and put \phantomsection\label{def:sigmaB}
+\[
+\sigma_B=-i\tr P[[P,\chi_1],[P,\chi_2]].
+\]
+Elgart, Graf and Schenker show that $2\pi\sigma_B$ is an integer \cite[Appendix, Proposition~3]{EGS05}. Their localization condition is stated for all bounded functions of $H$ that are constant
+outside an interval, but the proofs of \cite[Proposition~3 and Lemma~7]{EGS05} use it only for $P$ and $1-P$. For
+these two it reads
+\[
+\sum_{x,x'}|g(H)(x,x')|\,(1+|x|_1)^{-3}e^{\mu|x-x'|_1}<\infty\qquad(g(H)=P,\,1-P)
+\]
+\phantomsection\label{def:mu}with some $\mu>0$. It holds almost surely with $\mu=1/(2\xi)$, because the expectation of the left side is finite by
+\cref{lem:proj}(i) and $\sum_x(1+|x|_1)^{-3}<\infty$; the hopping condition of \cite{EGS05} holds since $T$ has finite
+range. By \cite[Lemma~7]{EGS05} the value of $\sigma_B$ does not change when the crossing point of the two switches is
+moved. Since $q_j(x)=1-\chi_j(x-o)$, the two changes of sign cancel and $N(P)=-2\pi\sigma_B$. Hence $N(P)$ is an
+integer.
+
+By \eqref{eq:covariance}, a translation of the potential by $a$ multiplies $P$ by phases, which cancel in the cyclic
+product $P(x,y)P(y,z)P(z,x)$, and moves the crossing point of the switches by $a$. By the same lemma $N(P)$ is
+therefore a translation invariant function of the potential, and ergodicity makes it constant.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:box}(a)]
+The integer $n(E)$ is that of \cref{lem:integer}. If $|M_L-n(E)|<1/2$ then $\Ind_L=n(E)$, so by Markov's inequality
+\[
+\PP(\Ind_L\ne n(E))\le2\,\EE|M_L-N(P)|\le4\pi\Bigl(\EE|\mathsf T_D(P_L)-\mathsf T_D(P)|
++\EE|\mathsf T_D(P)-\mathsf T_{\ZZ^2}(P)|\Bigr).
+\]
+All entries of $P$ and $P_L$ have modulus at most $1$, so
+\phantomsection\label{def:abc}$|abc-a'b'c'|\le|a-a'|+|b-b'|+|c-c'|$ applies to them, and $D^3$ has $L^6$ triples. By \cref{lem:proj}(ii) the first
+term is at most $3c_2(A+1)L^7e^{-L/(2\xi)}$.
+
+In the second term only triples with pairwise different quadrants and at least one point outside $D$ contribute. The
+modulus of $P(x,y)P(y,z)P(z,x)$ is at most that of the entry joining two points farthest apart, so by
+\cref{lem:proj}(i) and \cref{lem:quadrants} its expectation is at most
+$c_1(A+1)\exp\bigl(-(\nx x+\nx y+\nx z)/(3\xi)\bigr)$. By symmetry it is enough to take $x$ outside $D$, at the cost
+of a factor $3$; then $\nx x>L/2$ and $e^{-\nx x/(3\xi)}\le e^{-L/(12\xi)}e^{-\nx x/(6\xi)}$. Hence the term is at
+most
+\begin{equation}\label{eq:second}
+3c_1(A+1)e^{-L/(12\xi)}\,S\Bigl(\frac{1}{6\xi}\Bigr)S\Bigl(\frac{1}{3\xi}\Bigr)^2
+\le559872\,c_1(A+1)\,\xi^6e^{-L/(12\xi)}.
+\end{equation}
+Adding the two terms gives \eqref{eq:box}.
+\end{proof}
+
+\section{Comparing two energies}\label{sec:energy}
+
+The next lemma is the Fisher-information inequality of \cite[Lemma~2.3]{CCFS89}, written as a bound for an angle.
+
+\begin{lemma}\label{lem:angle}
+Let \phantomsection\label{def:NF}$N$ sites carry potentials with the law above, let $F$ be a measurable function of the $N$ numbers
+$V(x)-E$ with values in $\{0,1\}$, and let \phantomsection\label{def:pE}$p(E)=\PP(F(V-E)=1)$. Then
+\[
+\bigl|\arcsin\sqrt{p(E)}-\arcsin\sqrt{p(E')}\bigr|\le\tfrac12\sqrt{NI}\,|E-E'| .
+\]
+\end{lemma}
+
+\begin{proof}
+The density of $V-E$ is the square of \phantomsection\label{def:psi}$\psi_E(v)=\prod_xg(v_x+E)$, a unit vector of $L^2(\RR^N)$. Since
+$g\in H^1$, the map $E\mapsto\psi_E$ is $C^1$ into $L^2$, and its derivative is the sum over $x$ of the product in which
+the factor at $x$ is replaced by $g'(v_x+E)$. The cross terms in its squared norm contain
+$\langle g,g'\rangle=\frac12\int(g^2)'=0$, so the squared norm is $N\lVert g'\rVert^2=NI/4$. The angle between two
+points of a $C^1$ curve on the unit sphere is at most the length of the curve, hence
+$\arccos\langle\psi_E,\psi_{E'}\rangle\le\frac12\sqrt{NI}\,|E-E'|$. By the Cauchy--Schwarz inequality on $\{F=1\}$ and
+on $\{F=0\}$,
+\[
+\langle\psi_E,\psi_{E'}\rangle\le\sqrt{p(E)p(E')}+\sqrt{(1-p(E))(1-p(E'))}=\cos\bigl(\theta(E)-\theta(E')\bigr),
+\]
+where \phantomsection\label{def:theta}$\theta(E)=\arcsin\sqrt{p(E)}$. Hence
+$|\theta(E)-\theta(E')|\le\arccos\langle\psi_E,\psi_{E'}\rangle$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:box}(b)]
+Put \phantomsection\label{def:X}$X=B_2(A+1)\xi$ and $L_0=108\,\xi\log X$, so that $e^{-L_0/(12\xi)}=X^{-9}$, and take $B_2\ge e^6$. The
+function $L^7e^{-L/(12\xi)}$ decreases for $L>84\xi$, and $L\ge L_0>84\xi$. Since $\log^7X\le7!\,X$,
+\[
+(A+1)L_0^7X^{-9}\le108^7\,7!\,(A+1)\xi^7X^{-8}\le\frac{108^7\,7!}{B_2^8},\qquad(A+1)\xi^6X^{-9}\le B_2^{-9}.
+\]
+So for $B_2$ large, depending only on $B_1$, the right side of \eqref{eq:box} at this $L$ is at most $1/4$. Let
+$F=1\{\Ind_L=n(E_+)\}$; here $\Ind_L$ is evaluated as a function of the numbers $V(x)-E$ on the $N=4L^2$ sites of
+$\Lambda_L$. Then $p(E_+)\ge3/4$, and $p(E_-)\le1/4$ because at $E_-$ the marker equals $n(E_-)\ne n(E_+)$ with
+probability at least $3/4$. So $\theta$ rises from at most $\pi/6$ to at least $\pi/3$, and \cref{lem:angle} gives
+\[
+\frac\pi6\le\frac12\sqrt{4L^2I}\,(E_+-E_-)=L\sqrt I\,(E_+-E_-). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:plateaux}]
+The first statement is \cref{thm:main}(b). \phantomsection\label{def:Eone}For the second let $E<E'$ (the other case is the same), let $E_1$ be the
+supremum of $\Loc_n(\xi)\cap[E,E']$ and $E_2$ the infimum of $\bigcup_{m\ne n}\Loc_m(\xi)\cap[E_1,E']$. The second set
+contains $E'$. Every point of it is at distance at least $\delta_*(\xi)$ from every point of $\Loc_n(\xi)$, so
+$E_2\ge E_1+\delta_*(\xi)$. The interval $(E_1,E_2)$ contains no point of $\Loc_n(\xi)$ by the choice of $E_1$, and no
+point of the other sets by the choice of $E_2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:exponent}]
+\phantomsection\label{def:Xi}Let $\Xi$ be the maximum in \eqref{eq:cor}. If $\Xi=\infty$ there is nothing to prove. Otherwise
+$\FM(E_c\pm\varepsilon;s,A,\Xi)$ holds. If $\Xi>1/\varepsilon$, then \eqref{eq:cor} holds for small
+$\varepsilon$. If $\Xi\le1/\varepsilon$, then $\log\bigl(C_2(A+1)\Xi\bigr)\le2\log(1/\varepsilon)$ for small
+$\varepsilon$, and \cref{thm:main}(b) with $E_\pm=E_c\pm\varepsilon$ gives
+$2\varepsilon\,\Xi\log\bigl(C_2(A+1)\Xi\bigr)\ge\pi/(5850\sqrt I)$, which implies \eqref{eq:cor}. The statement on
+exponents follows. \phantomsection\label{def:kexp}If $A(\varepsilon)\le C\varepsilon^{-k}$, the factor $2$ in the bound for the logarithm becomes a
+constant depending on $k$, and the conclusion on the exponents is unchanged.
+\end{proof}
+
+\begin{remark}\label{rem:wegner}
+The separation of $E_-$ and $E_+$ with exponent $1/2$ does not need \cref{lem:angle}. If both errors in
+\eqref{eq:box} are at most $1/4$ and $n(E_-)\ne n(E_+)$, then with probability at least $1/2$ the markers at $E_-$ and
+$E_+$ differ, so $H_L$ has an eigenvalue in $(E_-,E_+]$. The Wegner estimate \cite{Weg81} bounds the probability of
+this by $4L^2\lVert\rho\rVert_\infty(E_+-E_-)$, and \eqref{eq:rhobound} gives $E_+-E_-\ge1/(4\sqrt I\,L^2)$.
+\Cref{lem:angle} replaces $L^2$ by $L$.
+\end{remark}
+
+\section{Where the hypothesis holds}\label{sec:check}
+
+The hypothesis of \cref{thm:main} can be tested in a finite box. It holds at suitable energies in spectral gaps and, for weak Gaussian disorder, at two energies of the spectrum.
+
+\subsection{A finite-volume test}
+
+Aizenman, Schenker, Friedrich and Hundertmark give finite-volume criteria for the decay of fractional moments. Let
+$T$ be nearest-neighbour with $|T(x,y)|=1$ on bonds, with any magnetic field covariant as in \eqref{eq:covariance},
+let $\rho$ have compact support and let $s<1/4$. Then the regularity conditions of \cite{ASFH01} hold, by
+\eqref{eq:rhobound} and \cite[Lemma~C.3]{ASFH01}. Let \phantomsection\label{def:ell}$\ell\ge1$,
+$\Lambda=\{-\ell,\dots,\ell\}^2$, let \phantomsection\label{def:Gamma}$\Gamma$ be the set of its $4(2\ell+1)$ boundary bonds
+$(u,u')$ with $u\in\Lambda$ and $u'\notin\Lambda$, and set
+\phantomsection\label{def:bz}
+\[
+b(z)=\bigl(1+\tilde C_s|\Gamma|\bigr)^2\sum_{(u,u')\in\Gamma}\EE\,|G_\Lambda(0,u;z)|^s,
+\]
+where \phantomsection\label{def:Ctilde}$\tilde C_s$ is the constant in \cite[(1.13)]{ASFH01}, with the disorder strength equal to $1$.
+
+\begin{proposition}\label{prop:test}
+If $b(E+i\eta)\le e^{-1}$ for all $0<|\eta|<1$, then there is a constant \phantomsection\label{def:Cs}$C_s'$, depending on $s$ and $\rho$
+but not on $E$, such that for every region $\Omega\subset\ZZ^2$ and all $0<|\eta|<1$
+\[
+\EE\,|G_\Omega(x,y;E+i\eta)|^s\le C_s'\,e^{-\dist_\Omega(x,y)/(2\ell+1)} .
+\]
+Hence $\FM(E;s,A,\xi)$ and $\FM(E;s,A,\xi;L)$, for all even $L$, hold with $\xi=\max(2\ell+1,1/m_0)$ and $A=\max(C_s',1)$, and \cref{prop:box} applies without the loss of \cref{lem:red}.
+\end{proposition}
+
+\begin{proof}
+This is \cite[Theorem~1.2]{ASFH01} and its proof, which are written for the discrete Laplacian; magnetic hopping is
+covered by \cite[Theorem~3.2]{ASFH01}. Two points use the magnetic case. The box quantities do not depend on where
+the box is placed, because magnetic translations are unitary and multiply Green functions by phases. The reversed
+step of the iteration uses $|G_\Omega(x,y;z)|=|G_\Omega(y,x;\overline{z})|$, so the condition is needed at $z$ and at
+$\overline{z}$, which the hypothesis provides. The inequalities iterated there hold with $b(z)$ replaced by the larger number
+$e^{-1}$, which gives the rate $1/(2\ell+1)$ in the $\ell^1$ norm and a prefactor independent of $z$.
+\end{proof}
+
+The test is at complex energies. A test at one real energy does not give the strip with these constants:
+\cite[Theorem~4.2]{ASFH01} passes from an interval of real energies to complex ones, in infinite volume and with other
+constants.
+
+\subsection{An example in spectral gaps}
+
+Take the Harper--Hofstadter Hamiltonian with flux $1/3$, that is, \phantomsection\label{def:eone}$T(x,x\pm e_1)=1$ and
+$T(x,x\pm e_2)=e^{\pm2\pi ix_1/3}$, so that $r=1$ and $\tau=1$. Without disorder its spectrum is
+\[
+[-1-\sqrt3,-2]\cup[1-\sqrt3,-1+\sqrt3]\cup[2,1+\sqrt3],
+\]
+and the spectral projections for the two gaps have Chern numbers of modulus one and opposite signs
+\cite{TKNN82}. The identification of these integers with the number $N(P)$ of the corresponding projection is in
+\cite[Sections~2 and 3]{BES94}; for the trace formula see also \cite[Section~5]{AG98} and \cite{ASS94}. Add the potential with the density
+$(2/w)\cos^2(\pi v/w)$ of \cref{sec:model}, with $w<3-\sqrt3$, and let \phantomsection\label{def:delta}$\delta=(3-\sqrt3-w)/2$.
+
+\begin{proposition}\label{prop:gaps}
+Let $E$ be the middle of one of the two gaps of $T$. Then for every $s\in(0,1)$ there are $A$ and $\xi$ with
+$\FM(E;s,A,\xi)$, and $N(P)$ is the Chern number of the corresponding gap of $T$. Hence \cref{thm:main} applies to
+these two energies, whose Chern numbers differ.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:spec}The norm of the potential is at most $w/2$, so $\dist(E,\spec H)\ge\delta$ for every sample, and \cref{lem:CT} gives
+the deterministic bound $|G(x,y;E+i\eta)|\le(2/\delta)e^{-m(\delta)|x-y|_1}$. Hence $\FM(E;s,A,\xi)$ holds with
+$A=\max(1,(2/\delta)^s)$ and $\xi=\max(1,1/m_0,1/(s\,m(\delta)))$.
+
+For the Chern number, \phantomsection\label{def:tpar}replace $V$ by $tV$ with $0\le t\le1$. The gap stays open, \cref{lem:CT} and
+\eqref{eq:contour} give exponential decay of the projection, uniformly in $t$, and each term of the triple sum is
+continuous in $t$. So $N(P)$ depends continuously on $t$. It is an integer by the proof of \cref{lem:integer}, hence
+constant, and at $t=0$ it is the Chern number of the gap of $T$.
+\end{proof}
+
+\subsection{An example at energies of the spectrum}
+
+In \cref{prop:gaps} the two energies lie outside the spectrum of $H$. With an unbounded potential they can lie inside
+it. Let \phantomsection\label{def:Hzero}$H_0$ be the Harper--Hofstadter Hamiltonian with flux $1/3$ and no disorder,
+\phantomsection\label{def:Zdis}$Z(x)$, $x\in\ZZ^2$, independent standard Gaussian variables, and \phantomsection\label{def:sigma}$H=H_0+\sigma Z$ with a
+disorder strength $\sigma>0$. The density of $V(x)=\sigma Z(x)$ satisfies the assumptions of \cref{sec:model}, with
+$I=\sigma^{-2}$. Take $E=\pm(1+\sqrt3)/2$, the middle of one of the two gaps of $H_0$; its distance to the spectrum
+of $H_0$ is $\delta=(3-\sqrt3)/2$, the number of \cref{sec:check} for $w=0$. Let \phantomsection\label{def:Pzero}$P_0=1_{(-\infty,E]}(H_0)$
+and $G_0(z)=(H_0-z)^{-1}$. The mechanism is the usual perturbative one of the fractional moment method \cite{AM93},
+and no novelty is claimed for it.
+
+\begin{proposition}\label{prop:gauss}
+For every $s\in(0,1)$ there are \phantomsection\label{def:sigmazero}$\sigma_0>0$, $A$ and $\xi$, depending only on $s$, such that the following holds for
+$E=\pm(1+\sqrt3)/2$ and $0<\sigma<\sigma_0$.
+\begin{enumerate}
+\item[\textup{(i)}] The spectrum of $H$ is almost surely the whole line; in particular it contains $E$.
+\item[\textup{(ii)}] $\FM(E;s,A,\xi)$ holds.
+\item[\textup{(iii)}] $n(E)=N(P_0)$. Hence the two energies have Chern numbers of modulus one and opposite signs.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The number $0$ lies in the spectrum of $H_0$. So for every integer $k\ge1$ there is a unit vector
+\phantomsection\label{def:Phi}$\Phi$ with finite support such that $\lVert H_0\Phi\rVert<1/k$. Since $H_0$ commutes with the
+translations by the vectors of $3\ZZ\times\ZZ$, the translates $\Phi_a$ by such vectors $a$ satisfy the same bound. Fix
+$E'\in\RR$. The events $\{|\sigma Z(x)-E'|<1/k$ for all $x$ in the support of $\Phi_a\}$ have the same positive
+probability, and they are independent if the supports are disjoint. So almost surely one of them occurs, and then
+$\lVert(H-E')\Phi_a\rVert\le2/k$. Letting $k$ and the rational numbers $E'$ vary shows that the spectrum of $H$ is
+almost surely the whole line.
+
+(ii) We first note that for every $s\in(0,1)$ there is a number \phantomsection\label{def:Ds}$D_s$ such that for every complex $b$
+\begin{equation}\label{eq:dec}
+\int|v|^s|v-b|^{-s}\rho_1(v)\,dv\le D_s\int|v-b|^{-s}\rho_1(v)\,dv,
+\end{equation}
+where \phantomsection\label{def:rhoone}$\rho_1$ is the standard Gaussian density. Indeed, the integral on the right is at least
+$\PP(|Z(0)|\le1)\,(1+|b|)^{-s}$. On the left, the part with $|v-b|\ge(1+|b|)/2$ is at most
+$2^s\,\EE|Z(0)|^s\,(1+|b|)^{-s}$. On the rest one has $(|b|-1)/2\le|v|\le(3|b|+1)/2$, so that part is at most
+\[
+\Bigl(\frac{3|b|+1}{2}\Bigr)^s\rho_1\Bigl(\max\Bigl\{0,\frac{|b|-1}{2}\Bigr\}\Bigr)\,\frac{2}{1-s}
+\Bigl(\frac{1+|b|}{2}\Bigr)^{1-s},
+\]
+which after multiplication by $(1+|b|)^s$ is bounded in $b$ by the Gaussian decay.
+
+Let $z=E+i\eta$ with $0<|\eta|$, let $G$ be the Green function of $H$ and put
+\phantomsection\label{def:fxy}$f(x,y)=\EE\,|G(x,y;z)|^s$. For a site $u$ let \phantomsection\label{def:Gu}$G^{(u)}$ be the Green function of the Hamiltonian in which
+$Z(u)$ is replaced by $0$. The resolvent identity gives
+$G(u,y;z)=G^{(u)}(u,y;z)\bigl(1+\sigma Z(u)\,G^{(u)}(u,u;z)\bigr)^{-1}$, and $\Im G^{(u)}(u,u;z)\ne0$. Applying
+\eqref{eq:dec} with $b=-1/(\sigma G^{(u)}(u,u;z))$ in the variable $Z(u)$ gives
+$\EE\,|Z(u)\,G(u,y;z)|^s\le D_s\,f(u,y)$. On the other hand,
+\[
+G(x,y;z)=G_0(x,y;z)-\sigma\sum_uG_0(x,u;z)\,Z(u)\,G(u,y;z),
+\]
+where the series converges absolutely because $(H-z)^{-1}e_y$ lies in the domain of the potential. By
+\cref{lem:CT}, $|G_0(x,u;z)|\le(2/\delta)e^{-m(\delta)|x-u|_1}$. Since $t\mapsto t^s$ is subadditive, this gives,
+with \phantomsection\label{def:kzero}$k_0=(2/\delta)^s$ and $\mu_0=s\,m(\delta)$,
+\begin{equation}\label{eq:iter}
+f(x,y)\le k_0e^{-\mu_0|x-y|_1}+\sigma^sD_sk_0\sum_ue^{-\mu_0|x-u|_1}f(u,y).
+\end{equation}
+Moreover $f\le|\eta|^{-s}$. Fix $y$ and put, for $R>0$,
+\phantomsection\label{def:ThetaR}$\Theta_R=\sup_xf(x,y)\,e^{(\mu_0/2)\min\{|x-y|_1,R\}}$, which is finite. Since
+$\min\{|x-y|_1,R\}-\min\{|u-y|_1,R\}\le|x-u|_1$, multiplying \eqref{eq:iter} by the exponential weight gives
+\[
+\Theta_R\le k_0+\sigma^sD_sk_0\,\Theta_R\sum_ue^{-(\mu_0/2)|x-u|_1}
+=k_0+\sigma^sD_sk_0\coth^2(\mu_0/4)\,\Theta_R .
+\]
+Choose $\sigma_0$ so small that
+\[
+\sigma_0^sD_sk_0\coth^2(\mu_0/4)\le\tfrac12 .
+\]
+Then $\Theta_R\le2k_0$ for every $R$, so
+\begin{equation}\label{eq:unif}
+f(x,y)\le2k_0\,e^{-\mu_0|x-y|_1/2}
+\end{equation}
+uniformly in $\eta$ and in $\sigma<\sigma_0$. This is $\FM(E;s,A,\xi)$ with the constants
+\[
+A=\max(1,2k_0),\qquad \xi=\max(1,1/m_0,2/\mu_0).
+\]
+
+(iii) Let \phantomsection\label{def:Gsig}$G_\sigma$ and $P_\sigma$ be the Green function and the projection of $H$, to show the dependence on
+$\sigma$. We show that $\EE|P_\sigma(x,y)-P_0(x,y)|\to0$ as $\sigma\to0$. For $|\eta|<1$ the identity above,
+\eqref{eq:dec} and \eqref{eq:unif} give $\EE|G_\sigma(x,y;z)-G_0(x,y;z)|^s\le C\sigma^s$, with $C$ independent of
+$\eta$; since the difference is at most $2/|\eta|$ in modulus,
+\[
+\EE|G_\sigma(x,y;z)-G_0(x,y;z)|\le C\sigma^s\Bigl(\frac{2}{|\eta|}\Bigr)^{1-s}.
+\]
+For $|\eta|\ge1$ write $G_\sigma-G_0=-G_\sigma\,\sigma Z\,G_0$. Since
+$\EE\lVert Z\,G_0(z)e_y\rVert^2=\lVert G_0(z)e_y\rVert^2\le\eta^{-2}$, the Cauchy--Schwarz inequality gives
+$\EE|G_\sigma(x,y;z)-G_0(x,y;z)|\le\sigma\eta^{-2}$. Both bounds are integrable in $\eta$, so by \eqref{eq:contour}
+and Fatou's lemma $\EE|P_\sigma(x,y)-P_0(x,y)|\to0$. The kernels have modulus at most $1$, so each term of the triple
+sum converges in mean. By \cref{lem:proj}(i) and \cref{lem:quadrants} the terms are bounded in mean by
+$c_1(A+1)\exp\bigl(-(\nx x+\nx y+\nx z)/(3\xi)\bigr)$, uniformly in $\sigma<\sigma_0$, and hence so are those of
+$P_0$. Dominated convergence gives $\EE|N(P_\sigma)-N(P_0)|\to0$. By \cref{lem:integer}, $N(P_\sigma)$ is almost surely
+a constant integer, and $N(P_0)$ is an integer. So they are equal once $\sigma$ is small enough; we decrease
+$\sigma_0$ accordingly.
+\end{proof}
+
+For the two energies of \cref{prop:gauss} the bound of \cref{thm:main}(b) is trivial: their distance is $1+\sqrt3$,
+while the lower bound $\pi/\bigl(5850\sqrt I\,\xi\log(C_2(A+1)\xi)\bigr)$ contains the factor
+$1/\sqrt I=\sigma$. The proof takes $C_2\ge e^6$, so the logarithm is at least $6$. Since $\xi$ does not depend on $\sigma$, the lower bound is
+at most a constant times $\sigma$. The example shows only that the
+hypothesis holds at points of the spectrum at which the Chern numbers differ. It says nothing about the energies near
+the centre of a band, where the transition takes place.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The asymptotic decay length.} Near a transition, does $\FM(E;s,A,\xi)$ hold with $\xi$ a constant multiple
+of $\zeta(E)$ and with $A$ at most a power of $\zeta(E)$? The argument stops in \cref{lem:proj}, where the prefactor
+must be fixed or polynomial in the length. The submultiplicative inequalities for fractional moments involve
+finite-volume Green functions and do not supply such a prefactor.
+\item \emph{One side.} At $E_c$, does $\PP(\Ind_L\ne n)$ stay bounded below on all scales $L$, where $n$ is the Chern
+number on one side? Then the argument of \cite{CCFS89} would bound the length on that side. \Cref{lem:angle} also holds
+between $E_c$ and an energy of that side, but the argument stops there because nothing is known about the marker at
+$E_c$.
+\item \emph{Uniform disorder.} Is $\max(\nu_-,\nu_+)\ge1$ true for it? The argument stops in \cref{lem:angle}, because the two
+product laws are distinguishable at shifts of order $1/L^2$, by their extreme values. A proof has to use that the
+marker is insensitive to a few extreme sites.
+\item \emph{The continuum.} Does the separation of plateaux hold for random Landau Hamiltonians? The argument stops in
+\cref{lem:angle} unless the single-site bumps add up to a constant, since otherwise a change of energy is not a shift
+of the random variables, and in \cref{lem:proj}, which needs a continuum fractional moment bound with explicit
+constants.
+\item \emph{The logarithm.} Can $\xi\log\xi$ be replaced by $\xi$ in \cref{thm:main}(b)? The argument stops at the
+proof of \cref{prop:box}(a), because summing absolute values in the cubic form produces the factors $L^7$ and $\xi^6$ of
+\eqref{eq:box}, and these force $L$ to be of order $\xi\log\xi$.
+\end{enumerate}
+
+\section*{Code and data availability}
+The source files and the compiled paper are at
+\url{https://github.com/yspennstate/chern-marker-plateaux}. The proofs use no computer code or numerical data. The
+research methodology is documented at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain
+research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration
+above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a research programme on the use of AI in mathematics directed by Y.~Shmalo, who chose the area,
+set the goals and gave the agents their tasks in writing.
+
+Claude agents (Anthropic), running the models Claude Fable 5.2 and Claude Sonnet 5.6 and connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper}, surveyed the literature, developed the statements and proofs of
+\cref{thm:main}, \cref{cor:plateaux,cor:exponent} and the examples of \cref{sec:check}, and wrote the manuscript and
+its figures. Separate Claude agents reviewed the mathematical argument and the text by hand. The finite-volume criteria
+and the decay lemma are due to Aizenman, Schenker, Friedrich and Hundertmark \cite{ASFH01}, the decay of the Fermi
+projection to Aizenman and Graf \cite{AG98}, the integrality theorem to Elgart, Graf and Schenker \cite{EGS05}, and the
+Fisher-information argument to Chayes, Chayes, Fisher and Spencer \cite{CCFS89}. \Cref{thm:main} and
+\cref{cor:plateaux,cor:exponent} are presented as new, within the limits stated in \cref{sec:intro}, and are
+conditional on the fractional moment hypothesis.
+
+The proofs were checked by hand only; no proof assistant and no numerical experiment was used. Bibliographic data were
+compared with Crossref and arXiv records. The author is responsible for the
+mathematical claims, the citations and any remaining errors.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+
+\bibitem{AG98} M.~Aizenman and G.~M.~Graf, \emph{Localization bounds for an electron gas}, J. Phys. A \textbf{31}
+(1998), 6783--6806. \url{https://doi.org/10.1088/0305-4470/31/32/004}
+
+\bibitem{AM93} M.~Aizenman and S.~Molchanov, \emph{Localization at large disorder and at extreme energies: an
+elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278. \url{https://doi.org/10.1007/BF02099760}
+
+\bibitem{ASFH01} M.~Aizenman, J.~H.~Schenker, R.~M.~Friedrich and D.~Hundertmark, \emph{Finite-volume
+fractional-moment criteria for Anderson localization}, Comm. Math. Phys. \textbf{224} (2001), 219--253.
+\url{https://doi.org/10.1007/s002200100441}
+
+\bibitem{AQ25} H.~Ammari and J.~Qiu, \emph{Bulk-edge correspondence for finite two-dimensional ergodic disordered
+systems}, preprint, 2025. \url{https://arxiv.org/abs/2512.11092}
+
+\bibitem{ASS94} J.~E.~Avron, R.~Seiler and B.~Simon, \emph{Charge deficiency, charge transport and comparison of
+dimensions}, Comm. Math. Phys. \textbf{159} (1994), 399--422. \url{https://doi.org/10.1007/BF02102644}
+
+\bibitem{BES94} J.~Bellissard, A.~van Elst and H.~Schulz-Baldes, \emph{The noncommutative geometry of the quantum Hall
+effect}, J. Math. Phys. \textbf{35} (1994), 5373--5451. \url{https://doi.org/10.1063/1.530758}
+
+\bibitem{BR11} R.~Bianco and R.~Resta, \emph{Mapping topological order in coordinate space}, Phys. Rev. B \textbf{84}
+(2011), 241106. \url{https://doi.org/10.1103/PhysRevB.84.241106}
+
+\bibitem{CC88} J.~T.~Chalker and P.~D.~Coddington, \emph{Percolation, quantum tunnelling and the integer Hall effect},
+J. Phys. C \textbf{21} (1988), 2665--2679. \url{https://doi.org/10.1088/0022-3719/21/14/008}
+
+\bibitem{CCFS86} J.~T.~Chayes, L.~Chayes, D.~S.~Fisher and T.~Spencer, \emph{Finite-size scaling and correlation
+lengths for disordered systems}, Phys. Rev. Lett. \textbf{57} (1986), 2999--3002.
+\url{https://doi.org/10.1103/PhysRevLett.57.2999}
+
+\bibitem{CCFS89} J.~T.~Chayes, L.~Chayes, D.~S.~Fisher and T.~Spencer, \emph{Correlation length bounds for disordered
+Ising ferromagnets}, Comm. Math. Phys. \textbf{120} (1989), 501--523. \url{https://doi.org/10.1007/BF01225510}
+
+\bibitem{CT73} J.~M.~Combes and L.~Thomas, \emph{Asymptotic behaviour of eigenfunctions for multiparticle
+Schr\"odinger operators}, Comm. Math. Phys. \textbf{34} (1973), 251--270. \url{https://doi.org/10.1007/BF01646473}
+
+\bibitem{EGS05} A.~Elgart, G.~M.~Graf and J.~H.~Schenker, \emph{Equality of the bulk and edge Hall conductances in a
+mobility gap}, Comm. Math. Phys. \textbf{259} (2005), 185--221. \url{https://doi.org/10.1007/s00220-005-1369-7}
+
+\bibitem{FDG26} N.~Feldman, N.~Davidson and M.~Goldstein, \emph{Information theory bounds on randomness-based phase
+transitions}, SciPost Phys. \textbf{20} (2026), 146. \url{https://doi.org/10.21468/SciPostPhys.20.5.146},
+\url{https://arxiv.org/abs/2308.15532}
+
+\bibitem{GKS07} F.~Germinet, A.~Klein and J.~H.~Schenker, \emph{Dynamical delocalization in random Landau
+Hamiltonians}, Ann. of Math. (2) \textbf{166} (2007), 215--244. \url{https://doi.org/10.4007/annals.2007.166.215}
+
+\bibitem{GKS09} F.~Germinet, A.~Klein and J.~H.~Schenker, \emph{Quantization of the Hall conductance and
+delocalization in ergodic Landau Hamiltonians}, Rev. Math. Phys. \textbf{21} (2009), 1045--1080.
+\url{https://doi.org/10.1142/S0129055X09003815}
+
+\bibitem{Har74} A.~B.~Harris, \emph{Effect of random defects on the critical behaviour of Ising models}, J. Phys. C
+\textbf{7} (1974), 1671--1692. \url{https://doi.org/10.1088/0022-3719/7/9/009}
+
+\bibitem{Kit06} A.~Kitaev, \emph{Anyons in an exactly solved model and beyond}, Ann. Physics \textbf{321} (2006),
+2--111. \url{https://doi.org/10.1016/j.aop.2005.10.005}
+
+\bibitem{Koma08} T.~Koma, \emph{Widths of the Hall conductance plateaus}, J. Stat. Phys. \textbf{130} (2008),
+843--934. \url{https://doi.org/10.1007/s10955-007-9432-8}, \url{https://arxiv.org/abs/math-ph/0509070}
+
+\bibitem{LSB20} T.~A.~Loring and H.~Schulz-Baldes, \emph{The spectral localizer for even index pairings},
+J. Noncommut. Geom. \textbf{14} (2020), 1--23. \url{https://doi.org/10.4171/jncg/357},
+\url{https://arxiv.org/abs/1802.04517}
+
+\bibitem{PRMR26} G.~Panati, C.~Rojas-Molina and V.~Rossi, \emph{Dynamical delocalization in disordered 2D Chern
+insulators}, preprint, 2026. \url{https://arxiv.org/abs/2604.27194}
+
+\bibitem{Pro17} E.~Prodan, \emph{A computational non-commutative geometry program for disordered topological
+insulators}, SpringerBriefs in Mathematical Physics 23, Springer, 2017.
+\url{https://doi.org/10.1007/978-3-319-55023-7}, \url{https://arxiv.org/abs/1611.09737}
+
+\bibitem{PCSV19} M.~Puschmann, P.~Cain, M.~Schreiber and T.~Vojta, \emph{Integer quantum Hall transition on a
+tight-binding lattice}, Phys. Rev. B \textbf{99} (2019), 121301. \url{https://doi.org/10.1103/PhysRevB.99.121301}
+
+\bibitem{RSB01} T.~Richter and H.~Schulz-Baldes, \emph{Homotopy arguments for quantized Hall conductivity}, J. Math.
+Phys. \textbf{42} (2001), 3439--3444. \url{https://doi.org/10.1063/1.1379070}
+
+\bibitem{SO09} K.~Slevin and T.~Ohtsuki, \emph{Critical exponent for the quantum Hall transition}, Phys. Rev. B
+\textbf{80} (2009), 041304. \url{https://doi.org/10.1103/PhysRevB.80.041304}
+
+\bibitem{Sto25} T.~Stoiber, \emph{A spectral localizer approach to strong topological invariants in the mobility gap
+regime}, Comm. Math. Phys. \textbf{406} (2025), 184. \url{https://doi.org/10.1007/s00220-025-05359-6},
+\url{https://arxiv.org/abs/2410.22214}
+
+\bibitem{TKNN82} D.~J.~Thouless, M.~Kohmoto, M.~P.~Nightingale and M.~den Nijs, \emph{Quantized Hall conductance in a
+two-dimensional periodic potential}, Phys. Rev. Lett. \textbf{49} (1982), 405--408.
+\url{https://doi.org/10.1103/PhysRevLett.49.405}
+
+\bibitem{Weg81} F.~Wegner, \emph{Bounds on the density of states in disordered systems}, Z. Phys. B \textbf{44} (1981),
+9--15. \url{https://doi.org/10.1007/BF01292646}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d$ & dimension, in the general bound $2/d$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:dim]{p.~\pageref*{def:dim}}}\\
+$c$ (in \cref{sec:intro}) & constant in the separation of two energies & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:cintro]{p.~\pageref*{def:cintro}}}\\
+$\mathrm{sgn}(h)$, $h$ (in \cref{sec:intro}) & flattened Hamiltonian of the infinite system, the sign of its Hamiltonian $h$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:sgn]{p.~\pageref*{def:sgn}}}\\
+$H=T+V$ & the random Hamiltonian on $\ell^2(\ZZ^2)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$\ZZ$, $\ZZ^2$ & integers and the square lattice & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$e_x$ & standard basis vector at the site $x$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:ex]{p.~\pageref*{def:ex}}}\\
+$|x|_1$ & $\ell^1$ norm & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:norm1]{p.~\pageref*{def:norm1}}}\\
+$x_1$, $x_2$, $x_j$ & coordinates of a site, with $j$ equal to $1$ or $2$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:norm1]{p.~\pageref*{def:norm1}}}, \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$T$, $T(x,y)$ & magnetic hopping and its entries & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$r$ & range of the hopping & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:r]{p.~\pageref*{def:r}}}\\
+$\tau$ & bound on the hopping entries & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\
+$u_a$ & phases of the magnetic translation by $a$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:ua]{p.~\pageref*{def:ua}}}\\
+$V$, $V(x)$ & random potential & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:V]{p.~\pageref*{def:V}}}\\
+$\rho$ & density of $V(x)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$g$ & square root of $\rho$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\
+$\RR$ & real numbers & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\
+$H^1(\RR)$ & Sobolev space of square integrable functions with square integrable derivative & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\
+$I$ & Fisher information of $\rho(\cdot+E)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:I]{p.~\pageref*{def:I}}}\\
+$g'$, $\rho'$ & derivatives of $g$ and of $\rho$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:I]{p.~\pageref*{def:I}}}\\
+$H_\Omega$ & restriction of $H$ to $\Omega$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:HO]{p.~\pageref*{def:HO}}}\\
+$G_\Omega(x,y;z)$, $G$ & Green function of $H_\Omega$; $G$ that of $H$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+$\Omega$ & a set of sites of $\ZZ^2$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Omega]{p.~\pageref*{def:Omega}}}\\
+$z$, $x,y$ & complex energy and sites, the arguments of the Green function & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+$w$ (width) & width of the support in the example density & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:width]{p.~\pageref*{def:width}}}\\
+$\pi$ & the circle constant & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:width]{p.~\pageref*{def:width}}}\\
+$\tau_*$, $m(\delta)$, $m_0$ & constants of the Combes--Thomas bound & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:m]{p.~\pageref*{def:m}}}\\
+$\Lambda_L$ & box of half side $L$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}}\\
+$L$ & half side of the box, a positive integer & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}}\\
+$H_L$, $G_L$ & Hamiltonian and Green function of $\Lambda_L$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:HL]{p.~\pageref*{def:HL}}}\\
+$D$ & inner box $\Lambda_{L/2}$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\
+$o$ & crossing point $(1/2,1/2)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:o]{p.~\pageref*{def:o}}}\\
+$\nx x$ & $\ell^1$ distance from $x$ to $o$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:nxo]{p.~\pageref*{def:nxo}}}\\
+$E$ & energy & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:E]{p.~\pageref*{def:E}}}\\
+$P$, $P_L$ & spectral projections of $H$ and $H_L$ below $E$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:P]{p.~\pageref*{def:P}}}\\
+$1_{(-\infty,E]}$, $1\{\cdot\}$ & indicator of a half line or of an event & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:P]{p.~\pageref*{def:P}}}\\
+$q=(q_1,q_2)$, $q_j$ & switch functions, the quadrant of a site & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$K$, $S$ & a self-adjoint kernel and a set of sites & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+$\mathsf T_S(K)$ & cubic form of $K$ over $S$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:TS]{p.~\pageref*{def:TS}}}\\
+$a\times b$ & cross product $a_1b_2-a_2b_1$ in the plane & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:cross]{p.~\pageref*{def:cross}}}\\
+$w(x,y,z)$ & twice the signed area of the triangle of quadrant corners & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:w]{p.~\pageref*{def:w}}}\\
+$\tr$, $[\cdot,\cdot]$ & trace and commutator & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:w]{p.~\pageref*{def:w}}}\\
+$N(P)$, $M_L$, $\Ind_L$ & bulk Chern number, box marker, nearest integer to the marker & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\
+$s$ & fractional exponent & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\
+$A$ & prefactor in the fractional moment bound & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:A]{p.~\pageref*{def:A}}}\\
+$\xi$ & length in the fractional moment bound & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$\FM(E;s,A,\xi)$ & fractional moment bound in the plane, the hypothesis & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:FM]{p.~\pageref*{def:FM}}}\\
+$i$ & imaginary unit & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:FM]{p.~\pageref*{def:FM}}}\\
+$e$ & base of the natural logarithm, in exponentials & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:FM]{p.~\pageref*{def:FM}}}\\
+$\eta$ & imaginary part of the energy & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$\EE$, $\PP$ & expectation and probability over the potential & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:EE]{p.~\pageref*{def:EE}}}\\
+$\xi_A(E)$ & least length in $\FM$ with prefactor $A$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:xiA]{p.~\pageref*{def:xiA}}}\\
+$\zeta(E)$ & asymptotic decay length of the fractional moments & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\
+$C_1$, $C_2$ & constants of \cref{thm:main}, depending on $s,r,\tau,I$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\
+$n(E)$ & almost sure value of $N(P)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:n]{p.~\pageref*{def:n}}}\\
+$E_-$, $E_+$ & the two energies that are compared & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Epm]{p.~\pageref*{def:Epm}}}\\
+$\Loc_n(\xi)$ & energies localized at scale $\xi$ with Chern number $n$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Loc]{p.~\pageref*{def:Loc}}}\\
+$\delta_*(\xi)$ & separation of $\Loc_n(\xi)$ and $\Loc_{n'}(\xi)$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:dstar]{p.~\pageref*{def:dstar}}}\\
+$n$, $n'$ & two different Chern numbers & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:nn]{p.~\pageref*{def:nn}}}\\
+$E'$ (in \cref{cor:plateaux}) & a second energy, localized with another Chern number & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:nn]{p.~\pageref*{def:nn}}}\\
+$E_c$ & a transition energy & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:Ec]{p.~\pageref*{def:Ec}}}\\
+$\varepsilon$ & distance of an energy from $E_c$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$\nu_-$, $\nu_+$ & exponents of $\xi_A$ below and above $E_c$ & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$C$ (in \cref{cor:exponent}) & constant in the assumed power bounds & \mbox{\cref{sec:model}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$\dist_\Omega$ & modified distance in $\Omega$ & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:distO]{p.~\pageref*{def:distO}}}\\
+$\dist$ & distance, in the $\ell^1$ norm between sites and sets of sites, and on the line for energies & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:distO]{p.~\pageref*{def:distO}}}\\
+$\FM(E;s,A,\xi;L)$ & fractional moment bound in the box $\Lambda_L$ & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:FMbox]{p.~\pageref*{def:FMbox}}}\\
+$B_1$, $B_2$ & constants of \cref{prop:box} & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}\\
+$\bar\rho$ & bound for the density & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:rhobar]{p.~\pageref*{def:rhobar}}}\\
+$\Re$, $\Im$ & real and imaginary parts & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Re]{p.~\pageref*{def:Re}}}, \mbox{\hyperref[def:Im]{p.~\pageref*{def:Im}}}\\
+$\Omega'$, $T_{xy}$, $Q$, $M$, $R$ & quantities of the rank-two Schur complement & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Schur]{p.~\pageref*{def:Schur}}}\\
+$\operatorname{diag}$ & diagonal matrix with the listed entries & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Schur]{p.~\pageref*{def:Schur}}}\\
+$Q^*$, $M^*$ & adjoint matrices & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Schur]{p.~\pageref*{def:Schur}}}\\
+$\omega$ & complex number, independent of $V(x)$, in the one-site form of the resolvent & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:omega]{p.~\pageref*{def:omega}}}\\
+$\alpha_x$, $\alpha_y$ & $V(x)-M_{xx}$ and $V(y)-M_{yy}$ & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\
+$M_{xx}$, $M_{xy}$, $M_{yx}$, $M_{yy}$ & entries of the $2\times2$ matrix $M$ on the two sites & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\
+$\kappa_s$, $N_r$, $K_1$ & constants of \cref{lem:red} & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Kone]{p.~\pageref*{def:Kone}}}\\
+$T_\partial$, $G_\oplus$ & hopping across the boundary; resolvent without it & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Tb]{p.~\pageref*{def:Tb}}}\\
+$(a,b)$, $(c,d)$ & boundary bonds in the two sums & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:ab]{p.~\pageref*{def:ab}}}\\
+$d_x$, $d_y$ & distance from $x$ or $y$ to the complement of the box & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:dx]{p.~\pageref*{def:dx}}}\\
+$A'$ & prefactor of the bound in the box & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Aprime]{p.~\pageref*{def:Aprime}}}\\
+$Y$ & quantity in the choice of $L$ in \cref{thm:main}(b) & \mbox{\cref{sec:red}} & \mbox{\hyperref[def:Y]{p.~\pageref*{def:Y}}}\\
+$\psi$, $\psi'$ & eigenfunctions at $E$ & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:psiev]{p.~\pageref*{def:psiev}}}\\
+$v$, $v'$ & two values of the potential at one site & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:psiev]{p.~\pageref*{def:psiev}}}\\
+$\delta$ (in \cref{lem:CT}) & lower bound for the distance from $z$ to the spectrum & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:deltaCT]{p.~\pageref*{def:deltaCT}}}\\
+$\varphi$, $W$ & truncated distance and the perturbation from conjugation & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\
+$\lambda$ & exponential weight in \cref{lem:CT} & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:lambdaCT]{p.~\pageref*{def:lambdaCT}}}\\
+$R$ & cutoff of the integral in the imaginary part of the energy & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$h$ & real number in the arctangent integral & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$k$ (in \cref{lem:proj}) & the distance $|x-y|_1$ & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:kdist]{p.~\pageref*{def:kdist}}}\\
+$c_1$, $c_2$ & constants of \cref{lem:proj} & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:c]{p.~\pageref*{def:c}}}\\
+$\beta$ & constant counting the boundary pairs & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\
+$(u,v)$, $a_{uv}$ & pairs across the boundary and the terms attached to them in a sum & \mbox{\cref{sec:proj}} & \mbox{\hyperref[def:uv]{p.~\pageref*{def:uv}}}, \mbox{\hyperref[def:auv]{p.~\pageref*{def:auv}}}\\
+$\sigma_B$ & switch-function Hall conductance & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:sigmaB]{p.~\pageref*{def:sigmaB}}}\\
+$\chi_j$ & indicator of $\{x_j<0\}$ & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$\mu$ & rate in the localization condition of \cite{EGS05} & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\
+$u$, $v$, $t$ (in \cref{lem:quadrants}) & the three points, named by their quadrants & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:uvt]{p.~\pageref*{def:uvt}}}\\
+$S(\kappa)$ & lattice sum $\sum_xe^{-\kappa\nx x}$ & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:Sk]{p.~\pageref*{def:Sk}}}\\
+$a$, $b$, $c$, $a'$, $b'$, $c'$ & numbers of modulus at most one in an elementary inequality & \mbox{\cref{sec:box}} & \mbox{\hyperref[def:abc]{p.~\pageref*{def:abc}}}\\
+$N$, $F$ & number of sites and a $\{0,1\}$-valued function of $V-E$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:NF]{p.~\pageref*{def:NF}}}\\
+$p(E)$ & probability that $F(V-E)=1$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:pE]{p.~\pageref*{def:pE}}}\\
+$\psi_E$ & square root of the density of $V-E$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$L^2(\RR^N)$ & square integrable functions of the $N$ potential values & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$C^1$ & once continuously differentiable & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$v_x$ & coordinate of the vector $v$ at the site $x$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\lVert\cdot\rVert$, $\langle\cdot,\cdot\rangle$ & norm and scalar product & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\theta(E)$ & angle $\arcsin\sqrt{p(E)}$ attached to the probability & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$X$, $L_0$ & quantity $B_2(A+1)\xi$ and length $108\,\xi\log X$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:X]{p.~\pageref*{def:X}}}\\
+$E_1$, $E_2$ & ends of the interval without localization & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:Eone]{p.~\pageref*{def:Eone}}}\\
+$\Xi$ & the larger of the two lengths & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:Xi]{p.~\pageref*{def:Xi}}}\\
+$k$ (in \cref{cor:exponent}) & exponent of growth of $A(\varepsilon)$ & \mbox{\cref{sec:energy}} & \mbox{\hyperref[def:kexp]{p.~\pageref*{def:kexp}}}\\
+$\ell$, $\Lambda$ & half side and box of the finite-volume test & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:ell]{p.~\pageref*{def:ell}}}\\
+$\Gamma$, $(u,u')$ & boundary bonds of $\Lambda$ and one such bond & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}}\\
+$b(z)$ & quantity tested in the finite volume & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:bz]{p.~\pageref*{def:bz}}}\\
+$\tilde C_s$ & constant of the finite-volume criterion & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Ctilde]{p.~\pageref*{def:Ctilde}}}\\
+$C_s'$ & prefactor in \cref{prop:test} & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Cs]{p.~\pageref*{def:Cs}}}\\
+$e_1$, $e_2$ & coordinate vectors of $\ZZ^2$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:eone]{p.~\pageref*{def:eone}}}\\
+$\spec$ & spectrum of an operator & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:spec]{p.~\pageref*{def:spec}}}\\
+$\delta$ (in \cref{sec:check}) & distance from $E$ to the spectrum without disorder, or a lower bound for it with disorder & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\
+$t$ (in \cref{prop:gaps}) & strength of the disorder, from $0$ to $1$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:tpar]{p.~\pageref*{def:tpar}}}\\
+$H_0$ & Harper--Hofstadter Hamiltonian with flux $1/3$, without disorder & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Hzero]{p.~\pageref*{def:Hzero}}}\\
+$Z(x)$ & independent standard Gaussians & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Zdis]{p.~\pageref*{def:Zdis}}}\\
+$\sigma$ & strength of the Gaussian disorder & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:sigma]{p.~\pageref*{def:sigma}}}\\
+$P_0$, $G_0$ & projection and resolvent of $H_0$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Pzero]{p.~\pageref*{def:Pzero}}}\\
+$\sigma_0$ & largest disorder strength in \cref{prop:gauss} & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:sigmazero]{p.~\pageref*{def:sigmazero}}}\\
+$\Phi$, $\Phi_a$ & finitely supported almost null vector of $H_0$ and its translates & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\\
+$D_s$ & constant of the Gaussian decoupling inequality & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Ds]{p.~\pageref*{def:Ds}}}\\
+$\rho_1$ & standard Gaussian density & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:rhoone]{p.~\pageref*{def:rhoone}}}\\
+$f(x,y)$ & fractional moment $\EE|G(x,y;z)|^s$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:fxy]{p.~\pageref*{def:fxy}}}\\
+$G^{(u)}$ & Green function with $Z(u)$ replaced by $0$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Gu]{p.~\pageref*{def:Gu}}}\\
+$b$ (in \eqref{eq:dec}) & complex number in the decoupling inequality & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Ds]{p.~\pageref*{def:Ds}}}\\
+$k$, $E'$ (in \cref{prop:gauss}) & an integer and a real number in the proof that the spectrum is the line & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\\
+$k_0$, $\mu_0$ & prefactor and rate of the unperturbed fractional moment & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:kzero]{p.~\pageref*{def:kzero}}}\\
+$\Theta_R$ & weighted supremum of $f$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:ThetaR]{p.~\pageref*{def:ThetaR}}}\\
+$G_\sigma$, $P_\sigma$ & Green function and projection of $H$ at disorder strength $\sigma$ & \mbox{\cref{sec:check}} & \mbox{\hyperref[def:Gsig]{p.~\pageref*{def:Gsig}}}\\
+\end{longtable}}
+
+\end{document}
